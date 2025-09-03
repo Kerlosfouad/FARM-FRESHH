@@ -1,0 +1,500 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap');
+
+:root {
+    --main-title-: #064a06;
+    --section-: #edf0f1;
+    --main-color-: #003d1d;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Sections */
+.section {
+    margin: 80px 0 50px;
+}
+
+/* Navbar */
+nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: transparent;
+    z-index: 10;
+    text-transform: uppercase;
+}
+
+nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: black;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    width: 0;
+    height: 2px;
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--main-color-);
+    transition: width 0.3s linear;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    min-height: 100vh;
+}
+
+.hero .left {
+    flex: 2;
+    background: url(imges/main-back.jpg) no-repeat center/cover;
+    position: relative;
+}
+
+
+.hero .right {
+    flex: 1;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 50px;
+}
+
+.hero .right h1 {
+    font-size: 50px;
+    line-height: 1.2;
+    color: #222;
+}
+
+.hero .right p {
+    margin: 20px 0;
+    color: #555;
+}
+
+.btn{
+    display: inline-block;
+    background: #1a472b;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 0;
+    transition: all 0.3s linear;
+}
+.btn:hover{
+    background-color: white;
+    color: black;
+    border: 2px solid #1a472b ;
+}
+.left .btn2 {
+    display: inline-block;
+    background: #1a472b;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    transition: all 0.3s linear;
+    width: 240px;
+}
+.left .btn2:hover{
+    background-color: white;
+    color: black;
+    border: 2px solid #1a472b ;
+}
+
+/* Menu (Desktop) */
+.menu {
+    display: flex;
+}
+
+/* Mobile Menu */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+    }
+
+    .hero .right {
+        display: none;
+    }
+
+    .menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 100%;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.98);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-20px);
+        transition: all 0.3s ease;
+    }
+
+    .menu.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .menu a {
+        margin-top: 20px;
+        font-size: 25px;
+    }
+
+    .left .toggle {
+        display: block;
+        z-index: 100;
+        position: absolute;
+        right: 25px;
+        top: 20px;
+    }
+    .montana .col .img-fluid{
+        margin-top: 20px;
+    }
+}
+
+/* Desktop adjustments */
+@media (min-width: 769px) {
+
+    .left .toggle,
+    .menu .toggle-close {
+        display: none;
+    }
+
+    .menu {
+        position: relative;
+        right: -20px;
+    }
+    .left .btn2{
+        display: none;
+
+    }
+}
+
+/* Titles */
+.title {
+    text-align: center;
+    position: relative;
+    top: 200px;
+}
+
+.title h1 {
+    font-size: 91px;
+    font-weight: 100;
+    text-transform: uppercase;
+    color: white;
+}
+
+.title span {
+    font-size: 45px;
+    font-family: "Bangers", system-ui;
+    color: white;
+}
+
+/* Services / About / Other Sections ... */
+.min {
+    margin-top: 40px;
+}
+
+.min .col>h3 {
+    color: var(--main-title-);
+}
+
+.min .row>.col {
+    border-radius: 5px;
+    margin: 7px;
+    transition: all 0.3s linear;
+    height: 300px;
+    position: relative;
+    cursor: pointer;
+}
+
+.min .row>.col>.info {
+    background: rgba(0, 0, 0, 0.75);
+    height: 150px;
+    padding: 20px;
+    transition: background 0.2s linear;
+}
+
+.min .row>.col>.info:hover {
+    background: black;
+}
+
+.min .row>.col>.info i {
+    font-size: 46px;
+}
+
+.min .row .years {
+    background: url(imges/years.jpg) no-repeat center/cover;
+    color: white;
+}
+
+.min .row .product {
+    background: url(imges/product.jpg) no-repeat center/cover;
+    color: white;
+}
+
+.min .row .world {
+    background: url(imges/world.jpg) no-repeat center/cover;
+    color: white;
+}
+
+.min .min-title {
+    font-size: 200px;
+    font-family: 'Pacifico', cursive;
+    color: var(--main-title-);
+}
+
+.about {
+    background: url(imges/aboutback.jpg) no-repeat center/cover fixed;
+    padding: 20px;
+    cursor: pointer;
+}
+
+
+.about .row {
+    background: rgba(0, 0, 0, 0.75);
+    padding: 40px;
+    color: white;
+    transition: background 0.3s linear;
+}
+
+.about .row .col {
+    display: contents;
+}
+
+.about .row:hover {
+    background: black;
+}
+
+.about .row h2 {
+    color: white;
+    text-transform: uppercase;
+}
+
+/* Pickles */
+.pickles {
+    position: relative;
+}
+
+.pickles .plus,
+.pickles .plus2,
+.pickles .plus3 {
+    position: absolute;
+    filter: drop-shadow(5px 5px 10px rgba(0, 0, 0, 0.5));
+}
+
+.pickles .plus {
+    left: -12px;
+    top: -92px;
+}
+
+.pickles .plus2 {
+    left: -12px;
+    bottom: -50px;
+}
+
+.pickles .plus3 {
+    right: 0;
+    top: -50px;
+}
+
+.pickles h4 {
+    font-weight: bold;
+    display: inline;
+}
+
+/* Services */
+.service-card {
+    padding: 25px;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.5s linear;
+    position: relative;
+}
+
+.service-card .info {
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    padding: 10px;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    color: white;
+    cursor: pointer;
+}
+
+.service-card:hover .info {
+    background: black;
+}
+
+.service-card.active {
+    background: linear-gradient(90deg, #033f1c, #356716);
+    color: #fff;
+}
+
+.service-card img {
+    width: 100px;
+    margin-bottom: 15px;
+    position: absolute;
+    top: -60px;
+}
+
+/* Backgrounds */
+.one {
+    background: url(imges/photo3.png) no-repeat center/cover;
+}
+
+.two {
+    background: url(imges/garlic-home.jpg) no-repeat center/cover;
+}
+
+.thre {
+    background: url(imges/photo4.png) no-repeat center/cover;
+}
+
+.four {
+    background: url(imges/photo5a.png) no-repeat center/cover;
+}
+
+/* Scroll Strip */
+.scroll-strip {
+    color: white;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 100%;
+    background: black;
+}
+
+.scroll-track {
+    display: inline-flex;
+    animation: scrollLeft 15s linear infinite;
+}
+
+.scroll-text {
+    font-size: 2rem;
+    font-weight: bold;
+    padding: 15px 30px;
+}
+
+@keyframes scrollLeft {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.scroll-strip-2 {
+    display: inline-flex;
+    animation: scrollRight 15s linear infinite;
+}
+
+@keyframes scrollRight {
+    0% {
+        transform: translateX(-50%);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.products {
+    background-color: #ebebeb9e;
+}
+
+.products .row .col{
+    background-color: white;
+    margin: 20px;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s linear;
+}
+.products .row .col:hover{
+    box-shadow: -4px 9px 21px 4px #747474c9;}
+
+
+.montana{
+   background-size: cover;
+   background: radial-gradient(circle, #217541 0%, #0d2416 100%);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      
+}
+
+
+.find{
+    color: white;
+    height: 700px;
+    position: relative;
+    display: flex
+;
+    justify-content: center;
+    align-items: center;
+    background: url(imges/map_green.png);
+    background-size: cover;
+}
+
+
+.find .row ul{
+  list-style-type: none;
+}
+
+.order {
+    background: radial-gradient(circle, #217541 0%, #0d2416 100%);
+    padding: 40px;
+    font-weight: 400;
+}
+.order .row .col h1{
+    font-size: 42px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: white;
+    font-family: "Bangers", system-ui;
+}
+.order .row .col{
+    font-size: 20px;
+    font-weight: 500;
+    color: white;
+    font-family: "Bangers", system-ui;
+}
+
+.red-more{
+    display: flex
+;
+    height: 50px;
+    background-color: white;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: #003d1d;
+    text-transform: capitalize;
+}
